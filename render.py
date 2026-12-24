@@ -4,6 +4,7 @@ import html
 import json
 import os
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 from jinja2 import Environment, FileSystemLoader
@@ -75,7 +76,7 @@ def render(cfg, repos, out_dir="site", data_dir=None):
         quarter=cfg["quarter_label"],
         start=cfg["start_date"].strftime("%b %d, %Y"),
         end=cfg["end_date"].strftime("%b %d, %Y"),
-        generated=datetime.now(timezone.utc).strftime("%b %d, %Y %H:%M UTC"),
+        generated=datetime.now(ZoneInfo("Europe/Sofia")).strftime("%b %d, %Y %H:%M %Z"),
         threshold=cfg.get("slow_threshold_hours", 48),
         summary_table=table(pd.DataFrame([r["summary"] for r in repos])),
         repos=sections,

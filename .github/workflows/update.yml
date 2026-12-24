@@ -4,7 +4,11 @@ on:
   schedule:
     # Odd minute on purpose: exact-hour crons land in GitHub's busiest
     # scheduling window and can be delayed by hours.
-    - cron: "23 5 * * *" # daily at ~05:23 UTC
+    # Target: 09:23 Bulgarian time (Europe/Sofia), all year.
+    # Cron runs in UTC only, so one entry fits summer (UTC+3) and
+    # one fits winter (UTC+2). The "gate" job skips the wrong one.
+    - cron: "23 6 * * *" # 09:23 EEST (summer)
+    - cron: "23 7 * * *" # 09:23 EET (winter)
   workflow_dispatch: {} # manual trigger from the Actions tab
   push:
     branches: [main] # rebuild when config or code changes
@@ -14,12 +18,37 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
 jobs:
+  gate:
+    # Pass every push and manual run. For a scheduled run, pass only
+    # the cron entry that matches the current Sofia UTC offset.
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          offset=$(TZ=Europe/Sofia date +%z)
+          run=true
+          if [ "$EVENT" = schedule ]; then
+            case "$offset/$SCHEDULE" in
+              "+0300/23 6 * * *"|"+0200/23 7 * * *") run=true ;;
+              *) run=false ;;
+            esac
+          fi
+          echo "Sofia offset $offset, schedule '$SCHEDULE', run=$run"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    # Job-level, so a skipped scheduled run cannot cancel a real one.
+    concurrency:
+      group: pages
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
