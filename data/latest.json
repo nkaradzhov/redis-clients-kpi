@@ -9,13 +9,13 @@
       "Discussions Response Time (h, p85)": null,
       "Interactions": 211,
       "Issues Response Time (h, p85)": 36.42,
-      "Issues Waiting Time (h, p85)": 35.84,
+      "Issues Waiting Time (h, p85)": 35.26,
       "Merged PRs": 91,
       "Opened Discussions": 0,
-      "Opened Issues": 32,
-      "Opened PRs": 145,
+      "Opened Issues": 33,
+      "Opened PRs": 146,
       "PRs Response Time (h, p85)": 51.96,
-      "PRs Waiting Time (h, p85)": 51.66,
+      "PRs Waiting Time (h, p85)": 51.56,
       "Repository": "redis/node-redis"
     }
   ]
