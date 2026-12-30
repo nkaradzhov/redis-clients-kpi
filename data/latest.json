@@ -7,15 +7,15 @@
       "Closed Issues": 31,
       "Closed PRs": 140,
       "Discussions Response Time (h, p85)": null,
-      "Interactions": 234,
-      "Issues Response Time (h, p85)": 48.13,
-      "Issues Waiting Time (h, p85)": 57.16,
+      "Interactions": 235,
+      "Issues Response Time (h, p85)": 45.67,
+      "Issues Waiting Time (h, p85)": 49.77,
       "Merged PRs": 91,
       "Opened Discussions": 0,
-      "Opened Issues": 36,
-      "Opened PRs": 162,
+      "Opened Issues": 39,
+      "Opened PRs": 169,
       "PRs Response Time (h, p85)": 58.8,
-      "PRs Waiting Time (h, p85)": 58.64,
+      "PRs Waiting Time (h, p85)": 57.01,
       "Repository": "redis/node-redis"
     }
   ]
