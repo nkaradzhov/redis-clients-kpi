@@ -4,18 +4,18 @@
     {
       "Backlog of Untriaged Issues": 1,
       "Closed Discussions": 0,
-      "Closed Issues": 31,
-      "Closed PRs": 140,
+      "Closed Issues": 32,
+      "Closed PRs": 142,
       "Discussions Response Time (h, p85)": null,
-      "Interactions": 235,
-      "Issues Response Time (h, p85)": 45.67,
+      "Interactions": 248,
+      "Issues Response Time (h, p85)": 41.28,
       "Issues Waiting Time (h, p85)": 49.77,
       "Merged PRs": 91,
       "Opened Discussions": 0,
       "Opened Issues": 39,
-      "Opened PRs": 169,
-      "PRs Response Time (h, p85)": 58.8,
-      "PRs Waiting Time (h, p85)": 57.01,
+      "Opened PRs": 172,
+      "PRs Response Time (h, p85)": 57.01,
+      "PRs Waiting Time (h, p85)": 55.38,
       "Repository": "redis/node-redis"
     }
   ]
