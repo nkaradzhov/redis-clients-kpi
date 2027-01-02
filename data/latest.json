@@ -13,9 +13,9 @@
       "Merged PRs": 91,
       "Opened Discussions": 0,
       "Opened Issues": 39,
-      "Opened PRs": 175,
+      "Opened PRs": 182,
       "PRs Response Time (h, p85)": 57.01,
-      "PRs Waiting Time (h, p85)": 54.05,
+      "PRs Waiting Time (h, p85)": 58.64,
       "Repository": "redis/node-redis"
     }
   ]
